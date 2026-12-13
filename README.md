@@ -1,4 +1,18 @@
+<div align="center">
+
 # scope
+
+**Push-to-talk control of the desktop through Claude.**<br>
+The voice of [Agent OS](https://github.com/abzu-studio/agent-os), on its own.
+
+[![Release](https://img.shields.io/github/v/release/abzu-studio/mini-releases-scope?label=release&color=3341c9&style=flat-square)](https://github.com/abzu-studio/mini-releases-scope/releases/latest)
+[![Signed](https://img.shields.io/badge/builds-signed-3341c9?style=flat-square)](https://github.com/abzu-studio/agent-os/blob/main/docs/supply-chain.md#tool-releases)
+[![Rust](https://img.shields.io/badge/rust-LTO-0c1117?style=flat-square)](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/scope)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0c1117?style=flat-square)](LICENSE)
+
+[Install](#install) · [Releases](https://github.com/abzu-studio/mini-releases-scope/releases) · [Agent OS](https://github.com/abzu-studio/agent-os) · [Issues](https://github.com/abzu-studio/agent-os/issues)
+
+</div>
 
 Talk to Agent OS. Hold **Super+Space** and speak, or tap it, speak, and tap
 again. Claude does it and answers aloud. Part of the `claude` module: voice
@@ -52,3 +66,23 @@ with inotify, so it idles at zero CPU.
   preview draws over `SCOPE_BG` (a P6 PPM screenshot) at clock `SCOPE_T`.
 - Models (1 GB) come from the `fetch` list into `~/.local/share/scope/` (install.sh).
 - Packages: onnxruntime-cpu, espeak-ng.
+
+## Install
+
+In [Agent OS](https://github.com/abzu-studio/agent-os) it is already there. On its own, on any x86-64 Linux with
+a Wayland desktop: download the latest release, check its signature against
+the Agent OS release key, and put it on your `PATH`.
+
+```sh
+u=https://github.com/abzu-studio/mini-releases-scope/releases/latest/download
+curl -fLO $u/scope-x86_64.tar.gz -fLO $u/SHA256SUMS -fLO $u/SHA256SUMS.sig
+curl -fLo release-signers https://raw.githubusercontent.com/abzu-studio/agent-os/main/.github/release-signers
+ssh-keygen -Y verify -f release-signers -I release@agent-os -n file -s SHA256SUMS.sig < SHA256SUMS && sha256sum -c --ignore-missing SHA256SUMS
+tar xf scope-x86_64.tar.gz && install -Dm755 -t ~/.local/bin scope/scope
+```
+
+## Source
+
+This repository is a read-only mirror of
+[`tools/crates/scope`](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/scope), updated on every change
+to it. Issues, ideas and pull requests go to [Agent OS](https://github.com/abzu-studio/agent-os).
